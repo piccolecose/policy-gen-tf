@@ -18,7 +18,7 @@ func ParseTerraformFiles(pattern string) ([]*hcl.File, error) {
 		return nil, err
 	}
 
-  log.Printf("[DEBUG] Found %d Terraform files\n", len(files))
+	log.Printf("[DEBUG] Found %d Terraform files\n", len(files))
 
 	parser := hclparse.NewParser()
 	var parsedFiles []*hcl.File
@@ -65,15 +65,14 @@ func ExtractAWSResources(hclFiles []*hcl.File) map[string]string {
 				resourceName := block.Labels[1]
 
 				if strings.HasPrefix(resourceType, "aws_") {
-          log.Printf("[DEBUG] Found AWS resource: %s (name: %s)\n", resourceType, resourceName)
+					log.Printf("[DEBUG] Found AWS resource: %s (name: %s)\n", resourceType, resourceName)
 					resources[resourceType] = resourceName
 				}
 			}
 		}
 	}
 
-  log.Printf("[DEBUG] Total AWS resources found: %d\n", len(resources))
+	log.Printf("[DEBUG] Total AWS resources found: %d\n", len(resources))
 
 	return resources
 }
-

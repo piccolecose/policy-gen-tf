@@ -32,4 +32,3 @@ func main() {
 	policyJSON, _ := json.MarshalIndent(iamPolicy, "", "  ")
 	fmt.Println(string(policyJSON))
 }
-

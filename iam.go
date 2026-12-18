@@ -22,7 +22,7 @@ type IAMPolicy struct {
 func GenerateIAMPolicy(resources map[string]string) IAMPolicy {
 	var statements []Statement
 	allowedActions := map[string][]string{
-		"aws_s3_bucket":      {"s3:CreateBucket", "s3:PutObject", "s3:GetObject", "s3:DeleteObject"},
+		"aws_s3_bucket":       {"s3:CreateBucket", "s3:PutObject", "s3:GetObject", "s3:DeleteObject"},
 		"aws_lambda_function": {"lambda:CreateFunction", "lambda:InvokeFunction", "lambda:UpdateFunctionConfiguration"},
 		"aws_dynamodb_table":  {"dynamodb:CreateTable", "dynamodb:PutItem", "dynamodb:GetItem", "dynamodb:UpdateItem"},
 		"aws_sqs_queue":       {"sqs:CreateQueue", "sqs:SendMessage", "sqs:ReceiveMessage", "sqs:DeleteMessage"},
@@ -65,4 +65,3 @@ func GenerateIAMPolicy(resources map[string]string) IAMPolicy {
 		Statement: statements,
 	}
 }
-

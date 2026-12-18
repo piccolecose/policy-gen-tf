@@ -7,7 +7,7 @@ import (
 
 func TestGenerateIAMPolicy(t *testing.T) {
 	mockResources := map[string]string{
-		"aws_s3_bucket":      "my_bucket",
+		"aws_s3_bucket":       "my_bucket",
 		"aws_lambda_function": "my_lambda",
 	}
 
@@ -39,4 +39,3 @@ func TestGenerateIAMPolicy(t *testing.T) {
 		t.Errorf("Expected s3:CreateBucket permission not found. Generated policy: %s", policyJSON)
 	}
 }
-
