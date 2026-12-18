@@ -15,8 +15,8 @@ func TestExtractAWSResourcesFromFile(t *testing.T) {
 	resources := ExtractAWSResources(parsedConfigs)
 
 	expectedResources := map[string]string{
-		"aws_s3_bucket":      "example_bucket",
-		"aws_lambda_function": "example_lambda",
+		"aws_s3_bucket":      "auth0-kinesis-firehose-archive",
+		"aws_kinesis_stream": "auth0-event-stream",
 	}
 
 	for expectedType, expectedName := range expectedResources {
@@ -25,5 +25,3 @@ func TestExtractAWSResourcesFromFile(t *testing.T) {
 		}
 	}
 }
-
-
